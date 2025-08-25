@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="Css/Enable.css">
+    <script>
+        function calci()
+        {
+            var sum = document.getElementById("result").value;
+            var result = eval(sum);
+            document.getElementById("result").value = result;
+        }
+        function button_on()
+        {
+            var on_button_check = document.getElementById("btn_on").value;
+            if(on_button_check == "ON")
+            {
+                var buttons = document.getElementsByClassName("enable");
+                for(var i=0;i<buttons.length;i++)
+                {
+                    buttons[i].disabled=false;
+                }
+            }
+        }
+        function button_off()
+        {
+            var off_button_check = document.getElementById("btn_off").value;
+            if(off_button_check == "OFF")
+            {
+                var buttons = document.getElementsByClassName("enable");
+                for(var i=0;i<buttons.length;i++)
+                {
+                    buttons[i].disabled=true;
+                }
+                document.getElementById("result").value = "";
+            }
+        }
+        function allclear()
+        {
+            document.getElementById("result").value = "";
+        }
+        function backspace() {
+    var res = document.getElementById("result").value;
+    var newRes = "";
+    for (var i = 0; i < res.length - 1; i++) {
+        newRes += res[i];
+    }
+    document.getElementById("result").value = newRes;
+}
+
+    </script>
+    <style>
+img
+{
+    width: 1500px;
+    height: 680px;
+}
+.calculator
+{
+    margin-top: -500px;
+    text-align: center;
+}
+#btn_off
+{
+    background-color: rgb(238, 127, 127);
+}
+#btn_on
+{
+    background-color: rgb(121, 239, 121);
+}
+#equal
+{
+    background-color: blueviolet;
+    color: white;
+    width: 80px;
+    height:25px;
+}
+.enable
+{
+    background-color: rgb(198, 216, 211);
+    width: 50px;
+    height: 50px;
+}
+#heading
+{
+    margin-top: -600px;
+}
+    </style>
+</head>
+<body>
+    
+    <img src="./calculator_bg_img.jpg">
+    
+    <div class="container">
+        <div class="calculator">
+            <h1 id="heading">CALCULATOR</h1>
+            <input style="background-color: rgb(185, 245, 242); width: 200px; height: 30px;" type="text" id="result" disabled ><br><br>
+            <input class="enable" type="button" value="AC" disabled onclick="allclear()">
+            <input class="enable" type="button" value="⌫" disabled onclick="backspace()"><br><br>
+             <input class="enable" type="button" value="7" onclick="document.getElementById('result').value += 7" disabled>
+            <input class="enable" type="button" value="8" onclick="document.getElementById('result').value += 8" disabled>
+            <input class="enable" type="button" value="9" onclick="document.getElementById('result').value += 9" disabled><br>          
+            <input class="enable" type="button" value="4" onclick="document.getElementById('result').value += 4" disabled>
+            <input class="enable" type="button" value="5" onclick="document.getElementById('result').value += 5" disabled>
+            <input class="enable" type="button" value="6" onclick="document.getElementById('result').value += 6" disabled><br>
+            <input class="enable" type="button" value="1" onclick="document.getElementById('result').value += 1" disabled>
+            <input class="enable" type="button" value="2" onclick="document.getElementById('result').value += 2" disabled>
+            <input class="enable" type="button" value="3" onclick="document.getElementById('result').value += 3" disabled><br>
+            <input class="enable" type="button" value="0" onclick="document.getElementById('result').value += 0" disabled>
+
+            <input class="enable" type="button" value="+" onclick="document.getElementById('result').value  +='+'" disabled>
+            <input class="enable" type="button" value="%" onclick="document.getElementById('result').value +='%'" disabled><br>
+            <input class="enable" type="button" value="/" onclick="document.getElementById('result').value += '/'" disabled>
+            <input class="enable" type="button" value="-" onclick="document.getElementById('result').value  +='-'" disabled>
+            <input class="enable" type="button" value="*" onclick="document.getElementById('result').value  +='*'" disabled><br><br>
+           
+           
+            <input class="enable" type="button" id="equal" value="=" onclick="calci()" disabled><br><br>
+            <MARquee >CLICK ON BUTTON TO START THE CALCULATOR</MARquee><br><br>
+            <input type="button" id="btn_on" value="ON" onclick="button_on()">
+            <input type="button" id="btn_off" value="OFF" onclick="button_off()">
+        </div>
+    </div>
+</body>
+</html>
